@@ -4,6 +4,8 @@
 *{box-sizing:border-box}
 :root{--bg:#fbf7f2;--ink:#2b2622;--mut:#7a6f66;--line:#e8dfd4;--acc:#c2410c;--accbg:#ffedd5;--card:#fff;--ok:#15803d;--okbg:#dcfce7}
 body.present{--bg:#1d1814;--ink:#fdf6ee;--mut:#bfae9c;--line:#4a3f35;--card:#2a231d;--accbg:#3a2a1c;--acc:#fb923c;--okbg:#14301f;--ok:#86efac}
+body.present.light{--bg:#fbf7f2;--ink:#2b2622;--mut:#7a6f66;--line:#e8dfd4;--card:#fff;--accbg:#ffedd5;--acc:#c2410c;--okbg:#dcfce7;--ok:#15803d}
+.warn{border-left:4px solid #b45309;background:#fef3c7;color:#451a03;padding:8px 12px;margin:8px 0;font:14px system-ui,sans-serif;border-radius:6px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Iowan Old Style",serif}
 button,input,textarea,.ui,table,.chip,.note,.ai-tag,.top,.steps,.foot,.kick{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
@@ -91,7 +93,7 @@ table{font-size:13px}th,td{padding:7px 4px}
 @media print{.mockbar,.foot,.top,.noprint{display:none!important}.paperwrap{background:#fff;padding:0}.paper{box-shadow:none}}
 </style></head><body>
 
-<div class="mockbar noprint"><span>Demo jump:</span><button data-j="home">Home</button><button data-j="meeting">Meeting</button><button data-j="add">Add case</button><button data-j="case">Case</button><button data-j="snapshot">Snapshot</button><button data-j="pdf">PDF</button><button data-j="lock">Idle lock</button><button data-j="reset">Reset</button></div>
+<div class="mockbar noprint"><span>Demo jump:</span><button data-j="home">Home</button><button data-j="meeting">Meeting</button><button data-j="add">Add case</button><button data-j="case">Case</button><button data-j="snapshot">Snapshot</button><button data-j="pdf">PDF</button><button data-j="lock">Idle lock</button><button data-j="bg">Break-glass</button><button data-j="idwarn">ID warning</button><button data-j="reset">Reset</button></div>
 
 <!-- HOME -->
 <section id="home" class="screen">
@@ -127,7 +129,7 @@ table{font-size:13px}th,td{padding:7px 4px}
 <!-- CASE -->
 <section id="case" class="screen" hidden>
 <div class="top"><span class="logo" data-j="home"><i></i>Tumorboard</span><span class="mut" id="who">B17-042 · M 60–69 · <span class="idn">Sample Patient · MRN 000-123-4567</span><span class="idh">name hidden</span></span><span class="sp"></span>
-<label class="note" id="idLabel" hidden><input type="checkbox" id="idToggle"> show name</label><span class="pill ok" id="follow" hidden>● 6 following</span><span class="pill g" id="cclock">Case 3 of 8</span><button class="btn sm" id="presentBtn">Present on room screen</button></div>
+<label class="note" id="idLabel" hidden><input type="checkbox" id="idToggle"> show name</label><span class="pill ok" id="follow" hidden>● 6 following</span><span class="pill g" id="cclock">Case 3 of 8</span><button class="btn sm" id="themeBtn" hidden>Light</button><button class="btn sm" id="presentBtn">Present on room screen</button></div>
 <div class="band" id="band"></div>
 <div class="steps" id="stepbar"></div>
 <div class="page" id="stage">
@@ -160,6 +162,7 @@ table{font-size:13px}th,td{padding:7px 4px}
   <div class="opt" data-opt><span class="box"></span><div>Add ablation to the segment VII lesion<small>Raised by Dr. Lee · preferred by Dr. Lee</small></div></div>
   <h2>In your words <span class="note" id="saved" style="text-transform:none;letter-spacing:0">· saved</span></h2>
   <textarea rows="3" id="dtext">Continue atezo-bev, re-image in 8 weeks. Revisit ablation if the segment VII lesion grows.</textarea>
+  <div id="idwarn" class="warn" hidden></div>
   <h2>Type (optional)</h2><div><span class="chip on" data-chip>Systemic</span><span class="chip" data-chip>Local</span><span class="chip" data-chip>Surgery</span><span class="chip" data-chip>Trial</span><span class="chip" data-chip>Work-up</span></div>
   <h2>Guideline check (optional)</h2><div><span class="chip" data-g>Concordant</span><span class="chip" data-g>Deviation with reason</span><span class="chip on" data-g>No applicable guideline</span></div><input type="text" id="gwhy" placeholder="Reason, if it deviates from a guideline">
   <h2>Dissent</h2><input type="text" id="dissent" value="Dr. Lee preferred adding ablation now.">
@@ -207,7 +210,7 @@ function drawCase(){const b=$('#stepbar');
  const last=S.step===3||S.all;$('#back').disabled=S.step===0&&!S.all;
  $('#allBtn').textContent=S.all?'Back to steps':'Show all steps';
  const nx=$('#next');nx.textContent=S.snapshot&&last?'Read-only':S.decided?'Download PDF':last?'Chair confirms ✓':'Next ▶';nx.disabled=S.snapshot&&last;
- $('#follow').hidden=!S.present;$('#idLabel').hidden=!S.present;$('#presentBtn').textContent=S.present?'Leave room-screen view':'Present on room screen';
+ $('#follow').hidden=!S.present;$('#idLabel').hidden=!S.present;$('#themeBtn').hidden=!S.present;$('#presentBtn').textContent=S.present?'Leave room-screen view':'Present on room screen';
  const ro=S.decided||S.snapshot;$('#decideBody').classList.toggle('locked',ro);
  const bd=$('#band');
  if(S.snapshot){bd.className='band snap';bd.textContent='🔒 Frozen snapshot · read-only · from Lakeside Medical, taken 10 Dec 09:12 · alias only'}
@@ -232,6 +235,8 @@ document.addEventListener('click',e=>{const t=e.target;
  const j=t.closest('[data-j]');if(j){e.preventDefault();const v=j.dataset.j;
   if(v==='reset'){Object.assign(S,{step:0,all:false,present:false,snapshot:false,decided:false,outcome:'',started:false});S.cases.forEach((c,i)=>c[2]=i<2?'decided':i===2?'next':'todo');go('home');return}
   if(v==='lock'){lock();return}
+  if(v==='bg'){breakGlass();return}
+  if(v==='idwarn'){S.snapshot=false;S.step=3;S.all=false;go('case');$('#dtext').value='Continue atezo-bev. Patient born 03/14/1962, MRN 000-123-4567, re-image in 8 weeks.';scan();return}
   if(v==='snapshot'){S.snapshot=true;S.step=0;S.all=false;go('case');return}
   if(v==='case'||v==='home'||v==='meeting')S.snapshot=false;
   if(v==='meeting'&&S.decided){S.cases[2][2]='decided';S.cases[3][2]='next'}
@@ -249,6 +254,7 @@ document.addEventListener('click',e=>{const t=e.target;
 $('#back').onclick=()=>{if(S.all)return;S.step=Math.max(0,S.step-1);drawCase()};
 $('#next').onclick=()=>{if(S.decided){go('pdf');return}if(S.step===3||S.all){confirmModal();return}S.step++;drawCase()};
 $('#allBtn').onclick=()=>{S.all=!S.all;drawCase()};
+$('#themeBtn').onclick=()=>{const l=document.body.classList.toggle('light');$('#themeBtn').textContent=l?'Dark':'Light'};
 $('#presentBtn').onclick=()=>{S.present=!S.present;document.body.classList.toggle('present',S.present);drawCase()};
 $('#idToggle').onchange=e=>document.body.classList.toggle('show-ids',e.target.checked);
 $('#startMeeting').onclick=()=>{if(!S.started){S.started=true;setInterval(()=>{S.secs++;const m=String(Math.floor(S.secs/60)).padStart(2,'0'),s=String(S.secs%60).padStart(2,'0');$('#clock').textContent='● Live '+m+':'+s},1000);$('#clock').textContent='● Live 00:00'}go('case')};
@@ -257,6 +263,19 @@ $('#dtext').oninput=()=>{$('#saved').textContent='· saving…';clearTimeout($('
 $('#newOpt').onkeydown=e=>{if(e.key==='Enter'&&e.target.value){const d=document.createElement('div');d.className='card';d.innerHTML='<b></b><div class="note">Raised just now</div>';d.firstChild.textContent=e.target.value;e.target.parentNode.before(d);e.target.value=''}};
 document.addEventListener('keydown',e=>{if($('#case').hidden||e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#back').click()});
 let idleT,warnT,lastType=0;
+function scan(){const v=$('#dtext').value,hits=[];
+ if(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/.test(v))hits.push('a date that may be a birth date');
+ if(/\b\d{3}-\d{3}-\d{4}\b|\bMRN\b/i.test(v))hits.push('what looks like a record number');
+ const w=$('#idwarn');w.hidden=!hits.length;w.textContent=hits.length?'This text has '+hits.join(' and ')+'. Please remove it: names, birth dates and record numbers do not belong in the decision. Flagged text is held for review before it is filed.':''}
+$('#dtext').addEventListener('input',scan);
+function breakGlass(){$('#modalHost').innerHTML=`<div class="modal"><div class="dlg"><div class="kick">Break-glass access</div><h1>You are not on this patient's care team</h1>
+ <p class="mut">You can open case B17-051 by giving a reason. The privacy officer is told at once and reviews the access later.</p>
+ <div><span class="chip" data-bg>Covering for a colleague</span><span class="chip" data-bg>Urgent second opinion</span><span class="chip" data-bg>Other</span></div>
+ <textarea rows="2" id="bgWhy" placeholder="Reason (required)"></textarea>
+ <p style="text-align:right;margin:0"><button class="btn" data-x>Cancel</button> <button class="btn pri" id="bgOk" disabled>Open the case</button></p></div></div>`;
+ $('#bgWhy').oninput=e=>{$('#bgOk').disabled=!e.target.value.trim()};
+ $$('[data-bg]').forEach(c=>c.onclick=()=>{$$('[data-bg]').forEach(x=>x.classList.remove('on'));c.classList.add('on');$('#bgWhy').value=c.textContent;$('#bgOk').disabled=false});
+ $('#bgOk').onclick=()=>{$('#modalHost').innerHTML='';toast('Access logged. The privacy officer has been told.')}}
 function lock(){$('#lockSaved').textContent='at '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});$('#lock').hidden=false;$('#modalHost').innerHTML=''}
 function arm(){clearTimeout(idleT);clearTimeout(warnT);
  warnT=setTimeout(()=>{if(!S.present)toast('Locking in 1 minute. Press any key to stay signed in.')},14*60e3);
