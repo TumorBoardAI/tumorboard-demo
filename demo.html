@@ -48,7 +48,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .opt.on{border-color:var(--acc)}.opt .box{width:22px;height:22px;border:2px solid var(--line);border-radius:6px;flex:none;margin-top:3px;color:#fff;text-align:center;font:700 14px/18px system-ui}.opt.on .box{background:var(--acc);border-color:var(--acc)}
 .opt small{display:block;color:var(--mut);font:13px system-ui}
 textarea,input[type=text]{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
-.chip{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;margin:0 6px 6px 0;font-size:14px;cursor:pointer;user-select:none}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;margin:0 6px 6px 0;font-size:14px;cursor:pointer;user-select:none}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.nd{color:var(--mut);font-style:italic}
 .banner{background:var(--okbg);color:var(--ok);border-radius:12px;padding:14px 18px;font:15px system-ui;margin:14px 0}
 .locked textarea,.locked input{pointer-events:none;opacity:.8}.locked .opt,.locked .chip{pointer-events:none}
 .mark{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}.mark.ok{background:var(--ok)}.mark.cur{background:var(--acc)}
@@ -95,7 +95,7 @@ table{font-size:13px}th,td{padding:7px 4px}
 
 <!-- HOME -->
 <section id="home" class="screen">
-<div class="top"><span class="logo" data-j="home"><i></i>Tumorboard</span><span class="mut">St. Example Health</span><span class="sp"></span><span class="pill g">Dr. Contractor · presenter</span></div>
+<div class="top"><span class="logo" data-j="home"><i></i>Tumorboard</span><span class="mut">UofL Health</span><span class="sp"></span><span class="pill g">Dr. Contractor · presenter</span></div>
 <div class="page"><div class="kick">Thursday 12 December</div><h1>Good morning, Dr. Contractor</h1><p class="mut">One meeting today. Two tasks are waiting for you.</p>
 <h2>Next meeting</h2>
 <div class="card row click" data-j="meeting"><div style="flex:1"><b style="font-size:20px">GI Tumor Board</b><div class="note">Today 7:30 · Room 4B and video · chair: Dr. Patel · 8 cases</div></div><button class="btn pri">Open</button></div>
@@ -120,6 +120,7 @@ table{font-size:13px}th,td{padding:7px 4px}
 <div class="card"><p class="note" style="margin:0 0 4px">Name</p><input type="text" value="Sample Patient"><p class="note" style="margin:14px 0 4px">Record number</p><input type="text" value="000-123-4567"></div>
 <h2>The case</h2><div class="card"><p class="note" style="margin:0 0 4px">Cancer type</p><div><span class="chip on">Liver cancer</span><span class="chip">Colorectal</span><span class="chip">Lung</span><span class="chip">Other</span></div>
 <p class="note" style="margin:14px 0 4px">Question for the board</p><textarea rows="2">Continue systemic therapy, or add local therapy to the segment VII lesion?</textarea>
+<p class="note" style="margin:14px 0 4px">Conference narrative (optional)</p><textarea rows="3" placeholder="Paste the case write-up here. Names, dates of birth and record numbers are removed before the AI reads it."></textarea>
 <p class="note" style="margin:14px 0 4px">Reports (optional)</p><div class="chip">📎 CT abdomen.pdf</div><div class="chip">📎 Pathology.pdf</div><div class="chip">+ Upload</div></div></div>
 <div class="foot"><button class="btn" data-j="meeting">Cancel</button><span class="note">The AI summary is created from the reports, then checked by the presenter</span><button class="btn pri" id="saveCase">Add to agenda</button></div></section>
 
@@ -134,21 +135,26 @@ table{font-size:13px}th,td{padding:7px 4px}
   <p><span class="ai-tag">✦ AI draft · presenter checks</span></p>
   <p class="sent">Man in his 60s with liver cancer (hepatocellular carcinoma), BCLC B, Child-Pugh A, ECOG 1.<span class="cite" tabindex="0">1<span class="pop"><b>Oncology note, 5 Oct</b>“…HCC, <mark>BCLC B, Child-Pugh A</mark>, ECOG 1…”<small>Hover, tap or press Enter to pin</small></span></span></p>
   <p class="sent">TACE in July; progression at 3 months; on atezolizumab-bevacizumab since October.<span class="cite" tabindex="0">2<span class="pop"><b>Oncology note, 5 Oct</b>“…restaging shows <mark>progression after TACE</mark>; start atezo-bev…”</span></span></p>
+  <h2>Case facts</h2><table><tr><th>Item</th><th>Value</th></tr><tr><td>Stage</td><td>BCLC B <span class="note">(provisional)</span></td></tr><tr><td>Child-Pugh · ECOG</td><td>A · 1</td></tr><tr><td>AFP</td><td>412 ng/mL <span class="note">(3 Oct)</span></td></tr><tr><td>MELD</td><td><span class="nd">Not documented</span></td></tr><tr><td>Transplant status</td><td><span class="nd">Not documented</span></td></tr><tr><td>Last board</td><td>First presentation</td></tr></table>
+  <p class="note">Missing facts show as “Not documented”. The AI never fills a gap.</p>
   <h2>Question for the board</h2><div class="card">Continue systemic therapy, or add local therapy to the segment VII lesion?</div>
   <p class="note">Every sentence above links to its source. A sentence without a source is not shown.</p></div>
  <div class="step" data-s="1" hidden><div class="kick">Step 2 of 4 · Evidence</div><h1>What do the scans, pathology and tests show?</h1>
   <p class="sent">Two liver lesions, 4.2 cm (segment VII) and 2.1 cm (segment V), no vascular invasion.<span class="cite" tabindex="0">3<span class="pop"><b>CT abdomen, 14 Sep</b>“4.2 cm arterial-enhancing <mark>lesion in segment VII</mark>…second 2.1 cm lesion in segment V…”</span></span></p>
   <p class="sent">Biopsy confirms liver cancer: hepatocellular carcinoma, grade 2.<span class="cite" tabindex="0">4<span class="pop"><b>Pathology, 28 Sep</b>“<mark>Hepatocellular carcinoma</mark>, grade 2”</span></span></p>
   <p class="sent">AFP 412 ng/mL; bilirubin 0.9.<span class="cite" tabindex="0">5<span class="pop"><b>Labs, 3 Oct</b>“AFP <mark>412</mark> ng/mL · bilirubin 0.9 mg/dL”</span></span></p>
+  <h2>Treatment so far</h2><table><tr><th>Date</th><th>Treatment</th><th>Result</th></tr><tr><td>Jul</td><td>TACE</td><td>Progression at 3 months</td></tr><tr><td>Oct</td><td>Atezolizumab-bevacizumab</td><td>Ongoing · no complications noted</td></tr></table>
+  <h2>Imaging response</h2><p class="sent">Segment VII lesion: treated, residual viable tumor (LR-TR viable).<span class="cite" tabindex="0">3<span class="pop"><b>CT abdomen, 14 Sep</b>“…<mark>LR-TR viable</mark>…”</span></span></p>
   <h2>Genomic findings</h2><table><tr><th>Finding</th><th>Source</th><th>Level</th><th>Direction</th></tr><tr><td>CTNNB1 S37F</td><td>Example db</td><td>C</td><td>Possible resistance</td></tr><tr><td>TERT promoter</td><td>Example db</td><td>D</td><td>Prognostic</td></tr></table>
-  <p class="note">Alphabetical, not ranked. Information for the board, not a recommendation.</p></div>
+  <p class="note">Alphabetical, not ranked. Information for the board, not a recommendation.</p>
+  <h2>Guideline references</h2><div class="card"><b>AASLD HCC guidance (2023)</b><div class="note">Staging and treatment selection · check the current version and this patient’s eligibility</div></div><div class="card"><b>ACR LI-RADS</b><div class="note">Imaging response · use the current version</div></div></div>
  <div class="step" data-s="2" hidden><div class="kick">Step 3 of 4 · Options</div><h1>What could we do?</h1>
   <p class="mut">Options are added by anyone as they come up in the room. Nothing is ranked.</p>
   <div class="card"><b>Continue atezolizumab-bevacizumab</b><div class="note">Raised by Dr. Contractor · re-image after cycle 4</div></div>
   <div class="card"><b>Add ablation to the segment VII lesion</b><div class="note">Raised by Dr. Lee · 4.2 cm, accessible on CT</div></div>
   <div class="card"><b>Clinical trial</b><div class="note">None listed in this version. Add one by hand.</div></div>
   <p><input type="text" placeholder="+ Add another option…" id="newOpt"></p>
-  <p class="note">Information for the board, not a recommendation.</p></div>
+  <p class="note">Information for the board, not a recommendation. Everything here is a proposal until the chair confirms.</p></div>
  <div class="step" data-s="3" hidden><div class="kick">Step 4 of 4 · Decide</div><h1>What did the board decide?</h1>
   <div id="decideBody"><p class="note">Tick what was agreed.</p>
   <div class="opt on" data-opt><span class="box">✓</span><div>Continue atezolizumab-bevacizumab<small>Raised by Dr. Contractor</small></div></div>
@@ -156,8 +162,9 @@ table{font-size:13px}th,td{padding:7px 4px}
   <h2>In your words <span class="note" id="saved" style="text-transform:none;letter-spacing:0">· saved</span></h2>
   <textarea rows="3" id="dtext">Continue atezo-bev, re-image in 8 weeks. Revisit ablation if the segment VII lesion grows.</textarea>
   <h2>Type (optional)</h2><div><span class="chip on" data-chip>Systemic</span><span class="chip" data-chip>Local</span><span class="chip" data-chip>Surgery</span><span class="chip" data-chip>Trial</span><span class="chip" data-chip>Work-up</span></div>
+  <h2>Guideline check (optional)</h2><div><span class="chip" data-g>Follows guideline</span><span class="chip" data-g>Justified deviation</span><span class="chip" data-g>Unjustified deviation</span><span class="chip" data-g>Not enough information</span><span class="chip on" data-g>Not applicable</span></div><input type="text" id="gwhy" placeholder="Reason, if it differs from the guideline">
   <h2>Dissent</h2><input type="text" id="dissent" value="Dr. Lee preferred adding ablation now.">
-  <h2>Follow-up task</h2><input type="text" id="task" value="Re-image in 8 weeks · Dr. Contractor · due 6 Feb"></div>
+  <h2>Follow-up task</h2><input type="text" id="task" value="Re-image in 8 weeks · Dr. Contractor · due 6 Feb"><p class="note">Proposed until the chair confirms. A task is not an order. The owner marks it done later.</p></div>
   <div id="lockedBanner" class="banner" hidden></div></div>
 </div>
 <div class="foot"><button class="btn" id="back">◀ Back</button><span class="note" id="footnote">Chair today: Dr. Patel</span><span><button class="btn" id="allBtn">Show all steps</button> <button class="btn pri" id="next">Next ▶</button></span></div></section>
@@ -171,6 +178,7 @@ table{font-size:13px}th,td{padding:7px 4px}
 <h3>Diagnosis and question</h3><p>Liver cancer (hepatocellular carcinoma), BCLC B, Child-Pugh A. Progression after TACE; on atezolizumab-bevacizumab. Question: continue systemic therapy or add local therapy to the segment VII lesion?</p>
 <h3>Decision</h3><p id="pdfDecision"></p><p id="pdfOutcome"></p>
 <h3>Options considered</h3><p>Continue atezolizumab-bevacizumab · Add ablation to the segment VII lesion</p>
+<h3>Guideline check</h3><p id="pdfG"></p>
 <h3>Dissent</h3><p id="pdfDissent"></p>
 <h3>Follow-up</h3><p id="pdfTask"></p>
 <h3>Present</h3><p>Dr. Patel (chair), Dr. Contractor (presenter), Dr. Lee, and 5 others</p>
@@ -212,7 +220,7 @@ function drawCase(){const b=$('#stepbar');
  else if(S.decided)lb.innerHTML=`<b>Decision confirmed</b> · ${S.outcome} · Dr. Patel, ${S.time}<br>This is the board's recorded decision. The treating physician's order in the chart stays the legal act. <a href="#" data-j="meeting" style="color:inherit"><u>Next case</u></a>`;
  $('#footnote').textContent=S.snapshot?'Frozen snapshot: no edits':S.decided?'Locked. Changes after this are a new, linked entry.':'Chair today: Dr. Patel'}
 function drawPdf(){$('#pdfDecision').textContent=$('#dtext').value;$('#pdfOutcome').innerHTML='Outcome: <b>'+(S.outcome||'Consensus')+'</b>';
- $('#pdfDissent').textContent=$('#dissent').value||'None recorded.';$('#pdfTask').textContent=$('#task').value;$('#pdfTime').textContent=S.time||'(not yet confirmed)'}
+ $('#pdfDissent').textContent=$('#dissent').value||'None recorded.';$('#pdfTask').textContent=$('#task').value;const g=document.querySelector('[data-g].on');$('#pdfG').textContent=(g?g.textContent:'Not applicable')+($('#gwhy').value?' · '+$('#gwhy').value:'');$('#pdfTime').textContent=S.time||'(not yet confirmed)'}
 function confirmModal(){const t=$('#dtext').value;
  $('#modalHost').innerHTML=`<div class="modal"><div class="dlg"><div class="kick">Chair confirms</div><h1>Dr. Patel, is this the board's decision?</h1>
  <div class="card" style="margin:0 0 12px">${t}</div>
@@ -234,6 +242,7 @@ document.addEventListener('click',e=>{const t=e.target;
  const cs=t.closest('[data-case]');if(cs){+cs.dataset.case===2?go('case'):toast('This demo shows the full flow for case 3 only')}
  const st=t.closest('[data-step]');if(st){S.step=+st.dataset.step;S.all=false;drawCase()}
  if(t.closest('[data-opt]')&&!S.decided){const o=t.closest('[data-opt]');o.classList.toggle('on');o.querySelector('.box').textContent=o.classList.contains('on')?'✓':''}
+ if(t.closest('[data-g]')&&!S.decided){document.querySelectorAll('[data-g]').forEach(c=>c.classList.remove('on'));t.closest('[data-g]').classList.add('on')}
  if(t.closest('[data-chip]')&&!S.decided)t.closest('[data-chip]').classList.toggle('on');
  if(t.closest('[data-x]'))$('#modalHost').innerHTML='';
  if(t.closest('[data-ok]')){S.outcome=document.querySelector('input[name=o]:checked').value;S.decided=true;S.time=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});$('#modalHost').innerHTML='';S.step=3;S.all=false;drawCase();window.scrollTo(0,document.body.scrollHeight)}
