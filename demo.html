@@ -266,10 +266,10 @@ let idleT,warnT,lastType=0;
 function scan(){const v=$('#dtext').value,hits=[];
  if(/\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/.test(v))hits.push('a date that may be a birth date');
  if(/\b\d{3}-\d{3}-\d{4}\b|\bMRN\b/i.test(v))hits.push('what looks like a record number');
- const w=$('#idwarn');w.hidden=!hits.length;w.textContent=hits.length?'This text has '+hits.join(' and ')+'. Please remove it: names, birth dates and record numbers do not belong in the decision. Flagged text is held for review before it is filed.':''}
+ const w=$('#idwarn');w.hidden=!hits.length;w.textContent=hits.length?'This text has '+hits.join(' and ')+'. Please remove '+(hits.length>1?'them':'it')+'. Any names, birth dates and record numbers do not belong in the decision. Flagged text is held for review before it is filed.':''}
 $('#dtext').addEventListener('input',scan);
 function breakGlass(){$('#modalHost').innerHTML=`<div class="modal"><div class="dlg"><div class="kick">Break-glass access</div><h1>You are not on this patient's care team</h1>
- <p class="mut">You can open case B17-051 by giving a reason. The privacy officer is told at once and reviews the access later.</p>
+ <p class="mut">You can still open case B17-051 by providing a valid reason. The privacy officer will be immediately notified and will review the access.</p>
  <div><span class="chip" data-bg>Covering for a colleague</span><span class="chip" data-bg>Urgent second opinion</span><span class="chip" data-bg>Other</span></div>
  <textarea rows="2" id="bgWhy" placeholder="Reason (required)"></textarea>
  <p style="text-align:right;margin:0"><button class="btn" data-x>Cancel</button> <button class="btn pri" id="bgOk" disabled>Open the case</button></p></div></div>`;
