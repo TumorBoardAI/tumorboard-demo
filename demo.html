@@ -146,8 +146,7 @@ table{font-size:13px}th,td{padding:7px 4px}
   <h2>Treatment so far</h2><table><tr><th>Date</th><th>Treatment</th><th>Result</th></tr><tr><td>Jul</td><td>TACE</td><td>Progression at 3 months</td></tr><tr><td>Oct</td><td>Atezolizumab-bevacizumab</td><td>Ongoing · no complications noted</td></tr></table>
   <h2>Imaging response</h2><p class="sent">Segment VII lesion: treated, residual viable tumor (LR-TR viable).<span class="cite" tabindex="0">3<span class="pop"><b>CT abdomen, 14 Sep</b>“…<mark>LR-TR viable</mark>…”</span></span></p>
   <h2>Genomic findings</h2><table><tr><th>Finding</th><th>Source</th><th>Level</th><th>Direction</th></tr><tr><td>CTNNB1 S37F</td><td>Example db</td><td>C</td><td>Possible resistance</td></tr><tr><td>TERT promoter</td><td>Example db</td><td>D</td><td>Prognostic</td></tr></table>
-  <p class="note">Alphabetical, not ranked. Information for the board, not a recommendation.</p>
-  <h2>Guideline references</h2><div class="card"><b>AASLD HCC guidance (2023)</b><div class="note">Staging and treatment selection · check the current version and this patient’s eligibility</div></div><div class="card"><b>ACR LI-RADS</b><div class="note">Imaging response · use the current version</div></div></div>
+  <p class="note">Alphabetical, not ranked. Information for the board, not a recommendation.</p></div>
  <div class="step" data-s="2" hidden><div class="kick">Step 3 of 4 · Options</div><h1>What could we do?</h1>
   <p class="mut">Options are added by anyone as they come up in the room. Nothing is ranked.</p>
   <div class="card"><b>Continue atezolizumab-bevacizumab</b><div class="note">Raised by Dr. Contractor · re-image after cycle 4</div></div>
@@ -162,7 +161,7 @@ table{font-size:13px}th,td{padding:7px 4px}
   <h2>In your words <span class="note" id="saved" style="text-transform:none;letter-spacing:0">· saved</span></h2>
   <textarea rows="3" id="dtext">Continue atezo-bev, re-image in 8 weeks. Revisit ablation if the segment VII lesion grows.</textarea>
   <h2>Type (optional)</h2><div><span class="chip on" data-chip>Systemic</span><span class="chip" data-chip>Local</span><span class="chip" data-chip>Surgery</span><span class="chip" data-chip>Trial</span><span class="chip" data-chip>Work-up</span></div>
-  <h2>Guideline check (optional)</h2><div><span class="chip" data-g>Follows guideline</span><span class="chip" data-g>Justified deviation</span><span class="chip" data-g>Unjustified deviation</span><span class="chip" data-g>Not enough information</span><span class="chip on" data-g>Not applicable</span></div><input type="text" id="gwhy" placeholder="Reason, if it differs from the guideline">
+  <h2>Guideline check (optional)</h2><div><span class="chip" data-g>Concordant</span><span class="chip" data-g>Deviation with reason</span><span class="chip on" data-g>No applicable guideline</span></div><input type="text" id="gwhy" placeholder="Reason, if it deviates from a guideline">
   <h2>Dissent</h2><input type="text" id="dissent" value="Dr. Lee preferred adding ablation now.">
   <h2>Follow-up task</h2><input type="text" id="task" value="Re-image in 8 weeks · Dr. Contractor · due 6 Feb"><p class="note">Proposed until the chair confirms. A task is not an order. The owner marks it done later.</p></div>
   <div id="lockedBanner" class="banner" hidden></div></div>
@@ -220,7 +219,7 @@ function drawCase(){const b=$('#stepbar');
  else if(S.decided)lb.innerHTML=`<b>Decision confirmed</b> · ${S.outcome} · Dr. Patel, ${S.time}<br>This is the board's recorded decision. The treating physician's order in the chart stays the legal act. <a href="#" data-j="meeting" style="color:inherit"><u>Next case</u></a>`;
  $('#footnote').textContent=S.snapshot?'Frozen snapshot: no edits':S.decided?'Locked. Changes after this are a new, linked entry.':'Chair today: Dr. Patel'}
 function drawPdf(){$('#pdfDecision').textContent=$('#dtext').value;$('#pdfOutcome').innerHTML='Outcome: <b>'+(S.outcome||'Consensus')+'</b>';
- $('#pdfDissent').textContent=$('#dissent').value||'None recorded.';$('#pdfTask').textContent=$('#task').value;const g=document.querySelector('[data-g].on');$('#pdfG').textContent=(g?g.textContent:'Not applicable')+($('#gwhy').value?' · '+$('#gwhy').value:'');$('#pdfTime').textContent=S.time||'(not yet confirmed)'}
+ $('#pdfDissent').textContent=$('#dissent').value||'None recorded.';$('#pdfTask').textContent=$('#task').value;const g=document.querySelector('[data-g].on');$('#pdfG').textContent=(g?g.textContent:'No applicable guideline')+($('#gwhy').value?' · '+$('#gwhy').value:'');$('#pdfTime').textContent=S.time||'(not yet confirmed)'}
 function confirmModal(){const t=$('#dtext').value;
  $('#modalHost').innerHTML=`<div class="modal"><div class="dlg"><div class="kick">Chair confirms</div><h1>Dr. Patel, is this the board's decision?</h1>
  <div class="card" style="margin:0 0 12px">${t}</div>
